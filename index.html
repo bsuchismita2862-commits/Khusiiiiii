@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Chocolate Day 🍫</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      padding: 30px;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    h1 {
+      font-family: 'Italianno', cursive;
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      max-width: 500px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: #ffb6c1;
+      color: #3e1f1f;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Screens background */
+    #screen1 { background: linear-gradient(135deg, #3e1f1f, #8b4a4a); }
+    #screen2 { background: linear-gradient(135deg, #4b1f1f, #a05252); }
+    #screen3 { background: linear-gradient(135deg, #4b1f1f, #b56576); }
+    #screen4 { background: linear-gradient(135deg, #3e1f1f, #6d2e46); }
+    #screen5 { background: linear-gradient(135deg, #f7c1cc, #c97c88); color:#3e1f1f; }
+
+    /* Chocolate box */
+    .chocolates {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .choco {
+      background: #5a2a2a;
+      padding: 25px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 1.6rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Yes No buttons */
+    .yes {
+      background: #ffb6c1;
+    }
+
+    .no {
+      background: #eee;
+      color: #333;
+      position: absolute;
+    }
+
+    /* Reveal text */
+    #revealText {
+      font-size: 2.5rem;
+      font-family: 'Italianno', cursive;
+      min-height: 120px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PART 1 -->
+<div class="screen active" id="screen1">
+  <h1>Happy Chocolate Day 🍫</h1>
+  <p>I made something sweet for you…<br>Just unwrap it 🤍</p>
+  <button onclick="goToScreen(2)">Unwrap the Chocolate 🍫</button>
+</div>
+
+<!-- PART 2 -->
+<div class="screen" id="screen2">
+  <h1>A Box Just for You 🍬</h1>
+  <p>Tap each chocolate 🤍</p>
+
+  <div class="chocolates">
+    <div class="choco" onclick="openChoco(this)">🍫</div>
+    <div class="choco" onclick="openChoco(this)">🍫</div>
+    <div class="choco" onclick="openChoco(this)">🍫</div>
+    <div class="choco" onclick="openChoco(this)">🍫</div>
+  </div>
+</div>
+
+<!-- PART 3 -->
+<div class="screen" id="screen3">
+  <h1 id="revealText"></h1>
+  <button id="revealBtn" class="hidden" onclick="goToScreen(4)">Continue 🍫</button>
+</div>
+
+<!-- PART 4 -->
+<div class="screen" id="screen4">
+  <h1>Will you accept this chocolate from me? 🍫🥺</h1>
+  <button class="yes" onclick="goToScreen(5)">YES 😍</button>
+  <button class="no" id="noBtn">NO 🙈</button>
+</div>
+
+<!-- PART 5 -->
+<div class="screen" id="screen5">
+  <h1>🍫🤍</h1>
+  <p>
+    Some chocolates melt in your mouth…<br>
+    some moments melt in your heart.<br><br>
+    I hope this became one of them 🍫✨
+    happy chocolate day my love..🥰💖
+  </p>
+</div>
+
+<script>
+  function goToScreen(num) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + num).classList.add('active');
+
+    if (num === 3) startReveal();
+  }
+
+  /* Part 2 logic */
+  let clicked = 0;
+  const messages = [
+    "Sweet like your smile 🤍",
+    "Addictive like your laugh 😌",
+    "Melts my heart 🍫",
+    "My favorite one is you 💖"
+  ];
+
+  function openChoco(el) {
+    if (el.innerHTML !== "🍫") return;
+    el.innerHTML = messages[clicked];
+    clicked++;
+
+    if (clicked === 4) {
+      setTimeout(() => goToScreen(3), 1000);
+    }
+  }
+
+  /* Part 3 reveal */
+  const revealLines = [
+    "Every chocolate had a reason…",
+    "Every click had a feeling…",
+    "But the real reason is…",
+    "You 🤍"
+  ];
+
+  let line = 0, char = 0;
+
+  function startReveal() {
+    document.getElementById("revealText").innerHTML = "";
+    document.getElementById("revealBtn").classList.add("hidden");
+    line = 0; char = 0;
+    typeLine();
+  }
+
+  function typeLine() {
+    if (char < revealLines[line].length) {
+      revealText.innerHTML += revealLines[line].charAt(char++);
+      setTimeout(typeLine, 60);
+    } else {
+      setTimeout(() => {
+        line++;
+        if (line < revealLines.length) {
+          revealText.innerHTML = "";
+          char = 0;
+          typeLine();
+        } else {
+          document.getElementById("revealBtn").classList.remove("hidden");
+        }
+      }, 800);
+    }
+  }
+
+  /* No button movement */
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.top = Math.random() * 80 + "%";
+    noBtn.style.left = Math.random() * 80 + "%";
+  });
+</script>
+
+</body>
+</html>
